@@ -2,8 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Radio · En vivo</title>
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -109,6 +113,28 @@ footer{border-top:1px solid var(--line);padding:32px 0 20px;color:var(--mute);fo
 #vol{width:100px;accent-color:var(--red)}
 @media(max-width:560px){#vol,.eq{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Slider: imagen completa en PC y teléfono ===== */
+.slider{min-height:0}
+.slide .foto-fondo,.slide .foto{position:absolute;inset:0;background-position:center;background-repeat:no-repeat}
+.slide .foto-fondo{background-size:cover;filter:blur(18px) brightness(.5);transform:scale(1.1)}
+.slide .foto{background-size:contain}
+.slide::before{z-index:1}
+.slide div{z-index:2}
+@media(max-width:560px){
+ .slider{border-radius:14px}
+ .slide div{padding:10px 14px 28px}
+ .slide h3{font-size:1.15rem}
+ .slide p{font-size:.75rem;line-height:1.35;margin-top:2px}
+ .arrow{width:32px;height:32px;font-size:1rem}
+ .prev{left:8px}.next{right:8px}
+ .dots{bottom:10px;right:14px}
+}
+/* ===== Ajustes para app instalada (notch y barra inferior) ===== */
+header{padding-top:env(safe-area-inset-top)}
+.hero{padding-top:calc(64px + env(safe-area-inset-top))}
+.player{padding-bottom:env(safe-area-inset-bottom)}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -213,6 +239,7 @@ fetch('config.json?v='+Date.now())
 
 function init(C){
   window.CFG=C;
+  setupPWA(C);
   document.querySelectorAll('[data-bind=nombre]').forEach(e=>e.textContent=C.nombre);
   document.title=C.nombre+' · En vivo';
   $('#slogan').textContent=C.slogan||'';
@@ -241,12 +268,20 @@ function init(C){
     const box=$('#slider'),dots=box.querySelector('.dots');let i=0,t;
     const els=C.slider.map((s,n)=>{
       const d=document.createElement('div');d.className='slide';
-      d.style.backgroundImage=s.imagen?`url("${s.imagen}")`:`linear-gradient(${120+n*40}deg,#b3000c,#1a0003 70%)`;
+      if(!s.imagen)d.style.backgroundImage=`linear-gradient(${120+n*40}deg,#b3000c,#1a0003 70%)`;
       d.innerHTML=`<div><h3>${esc(s.titulo)}</h3><p>${esc(s.texto)}</p></div>`;
+      if(s.imagen){
+        ['foto','foto-fondo'].forEach(c=>{const f=document.createElement('i');f.className=c;f.style.backgroundImage=`url("${s.imagen}")`;d.prepend(f)});
+        const im=new Image();
+        im.onload=()=>{d.dataset.ratio=Math.min(2.6,Math.max(1,im.naturalWidth/im.naturalHeight));ajustar()};
+        im.src=s.imagen;
+      }
       box.insertBefore(d,box.querySelector('.prev'));
       const b=document.createElement('button');b.setAttribute('aria-label','Ir a diapositiva '+(n+1));b.onclick=()=>go(n,1);dots.appendChild(b);
       return d;
     });
+    /* El slider toma la proporción de la primera imagen que tenga */
+    function ajustar(){const d=[...box.querySelectorAll('.slide')].find(e=>e.dataset.ratio);if(d)box.style.aspectRatio=d.dataset.ratio}
     function go(n,manual){i=(n+els.length)%els.length;els.forEach((e,k)=>e.classList.toggle('on',k===i));[...dots.children].forEach((e,k)=>e.classList.toggle('on',k===i));if(manual){clearInterval(t);t=setInterval(()=>go(i+1),5500)}}
     box.querySelector('.prev').onclick=()=>go(i-1,1);
     box.querySelector('.next').onclick=()=>go(i+1,1);
@@ -319,6 +354,30 @@ $('#reqForm').addEventListener('submit',e=>{
   const w=window.open(link,'_blank');
   if(!w)location.href=link;
 });
+
+/* ===== PWA: icono, manifiesto e instalación ===== */
+function setupPWA(C){
+  const icono=t=>{
+    const c=document.createElement('canvas');c.width=c.height=t;
+    const x=c.getContext('2d');
+    x.fillStyle='#000';x.fillRect(0,0,t,t);
+    x.fillStyle='#e50914';x.beginPath();x.arc(t/2,t/2,t*.36,0,Math.PI*2);x.fill();
+    x.fillStyle='#fff';x.beginPath();x.moveTo(t*.41,t*.33);x.lineTo(t*.69,t*.5);x.lineTo(t*.41,t*.67);x.fill();
+    return c.toDataURL('image/png');
+  };
+  const link=(rel,href)=>{const l=document.createElement('link');l.rel=rel;l.href=href;document.head.appendChild(l)};
+  const inicio=location.href.split(/[?#]/)[0];
+  const manifest={
+    id:inicio,name:C.nombre,short_name:C.nombre,description:C.slogan||'',lang:'es',
+    start_url:inicio,scope:new URL('./',inicio).href,
+    display:'standalone',background_color:'#000000',theme_color:'#000000',
+    icons:[192,512].map(t=>({src:icono(t),sizes:t+'x'+t,type:'image/png',purpose:'any'}))
+  };
+  link('manifest','data:application/manifest+json,'+encodeURIComponent(JSON.stringify(manifest)));
+  link('apple-touch-icon',icono(180));
+  link('icon',icono(192));
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>

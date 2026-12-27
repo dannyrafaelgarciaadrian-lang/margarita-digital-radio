@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio · En vivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e50914;--red2:#ff2d3d;--black:#000;--ink:#0d0d0f;--card:#17171a;--line:#2a2a2f;--txt:#f4f4f5;--mute:#9a9aa3;--h:'Anton','Impact',sans-serif;--b:'Manrope','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--black);color:var(--txt);font:400 16px/1.6 var(--b);padding-bottom:84px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--red2);outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+h2{font:400 clamp(2.2rem,6vw,3.6rem)/1 var(--h);letter-spacing:.02em;text-transform:uppercase;margin-bottom:8px}
+h2 span{color:var(--red)}
+.sub{color:var(--mute);margin-bottom:32px;max-width:60ch}
+
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:400 1.7rem var(--h);letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--red)}70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+nav{display:flex;gap:6px}
+nav a{padding:8px 14px;border-radius:999px;font-weight:600;font-size:.95rem;color:var(--mute);transition:.2s}
+nav a:hover,nav a.on{color:#fff;background:var(--red)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+@media(max-width:760px){
+ .burger{display:block}
+ nav{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:#000;padding:12px 20px 20px;border-bottom:1px solid var(--line);display:none}
+ nav.open{display:flex}
+}
+
+.hero{padding:64px 0 0;background:radial-gradient(900px 400px at 85% 0,#5a0006 0,transparent 70%),#000}
+.hero .wrap{padding-top:40px}
+.live{display:inline-flex;align-items:center;gap:8px;background:var(--red);padding:4px 14px;border-radius:999px;font-weight:800;font-size:.85rem}
+.hero h1{font:400 clamp(3rem,11vw,8rem)/.92 var(--h);text-transform:uppercase;margin:16px 0 12px}
+.hero p{color:var(--mute);max-width:52ch;margin-bottom:28px}
+.slider{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:16/7;min-height:230px;background:var(--card);border:1px solid var(--line);margin-top:24px}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:flex;align-items:flex-end;background-size:cover;background-position:center}
+.slide.on{opacity:1}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.05) 70%)}
+.slide div{position:relative;padding:28px 32px;max-width:640px}
+.slide h3{font:400 clamp(1.6rem,4vw,2.6rem)/1.05 var(--h);text-transform:uppercase}
+.slide p{color:#ddd;margin:6px 0 0}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:1.3rem;cursor:pointer}
+.arrow:hover{background:var(--red)}.prev{left:14px}.next{right:14px}
+.dots{position:absolute;bottom:14px;right:20px;z-index:3;display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:#fff6;cursor:pointer}
+.dots button.on{background:var(--red);width:26px;border-radius:6px}
+
+#noticias{background:var(--ink)}
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{border-color:var(--red);transform:translateY(-3px)}
+.card .img{aspect-ratio:16/9;background:linear-gradient(135deg,#7a0008,#1a1a1d) center/cover}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card small{color:var(--red2);font-weight:800}
+.card h3{font:800 1.05rem/1.3 var(--b)}
+.card p{color:var(--mute);font-size:.9rem}
+.card .more{margin-top:auto;color:var(--red2);font-weight:800;font-size:.9rem}
+
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.about .big{font:400 clamp(2rem,5vw,3.2rem)/1.05 var(--h);text-transform:uppercase;color:var(--red)}
+.vals{display:grid;gap:12px}
+.vals div{background:var(--card);border-left:4px solid var(--red);padding:16px 18px;border-radius:0 12px 12px 0}
+.vals strong{display:block}
+.vals span{color:var(--mute);font-size:.92rem}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+#programacion{background:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{background:var(--card);color:var(--mute);border:1px solid var(--line);padding:9px 18px;border-radius:999px;font:700 .9rem var(--b);cursor:pointer}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.prog{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.row .t{font:400 1.3rem var(--h);color:var(--red2)}
+.row strong{display:block}.row span{color:var(--mute);font-size:.9rem}
+.row.now{border-color:var(--red);background:linear-gradient(90deg,#3a0005,var(--card))}
+.row .tag{background:var(--red);color:#fff;font-weight:800;font-size:.75rem;padding:3px 10px;border-radius:999px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+
+.req{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;background:linear-gradient(135deg,#a0000a,#2a0003 70%);border-radius:24px;padding:40px}
+.req form{display:grid;gap:12px}
+.req input,.req textarea{width:100%;background:#000a;border:1px solid #ffffff30;color:#fff;border-radius:10px;padding:13px 14px;font:inherit}
+.req input::placeholder,.req textarea::placeholder{color:#c9a0a4}
+.btn{display:inline-flex;justify-content:center;align-items:center;background:#25d366;color:#04230f;border:0;border-radius:12px;padding:14px 22px;font:800 1rem var(--b);cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.req .hint{color:#ffd9dc;font-size:1.05rem}
+@media(max-width:760px){.req{grid-template-columns:1fr;padding:26px}}
+
+footer{border-top:1px solid var(--line);padding:32px 0 20px;color:var(--mute);font-size:.9rem;text-align:center}
+
+.player{position:fixed;inset:auto 0 0;z-index:60;background:#0a0a0cf2;backdrop-filter:blur(12px);border-top:2px solid var(--red)}
+.player .wrap{display:flex;align-items:center;gap:16px;height:72px}
+#play{width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:1.2rem;cursor:pointer;flex:none}
+#play:hover{background:var(--red2)}
+.meta{min-width:0;flex:1}
+.meta strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta span{color:var(--mute);font-size:.82rem}
+.eq{display:flex;gap:3px;align-items:flex-end;height:26px}
+.eq i{width:4px;height:6px;background:var(--red);border-radius:2px}
+.playing .eq i{animation:eq .9s infinite ease-in-out}
+.playing .eq i:nth-child(2){animation-delay:.2s}.playing .eq i:nth-child(3){animation-delay:.4s}.playing .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{50%{height:26px}}
+#vol{width:100px;accent-color:var(--red)}
+@media(max-width:560px){#vol,.eq{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a href="#inicio" class="logo"><i></i><span data-bind="nombre"></span></a>
+  <button class="burger" aria-label="Abrir menú" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+  <nav>
+   <a href="#inicio" class="on">Inicio</a>
+   <a href="#noticias">Noticias</a>
+   <a href="#quienes">Quiénes somos</a>
+   <a href="#programacion">Programación</a>
+   <a href="#pedidos">Pide tu canción</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+ <div class="wrap">
+  <span class="live">● EN VIVO</span>
+  <h1 data-bind="nombre"></h1>
+  <p id="slogan"></p>
+  <div class="slider" id="slider" aria-roledescription="carrusel">
+   <button class="arrow prev" aria-label="Anterior">‹</button>
+   <button class="arrow next" aria-label="Siguiente">›</button>
+   <div class="dots"></div>
+  </div>
+ </div>
+</section>
+
+<section id="noticias">
+ <div class="wrap">
+  <h2>Últimas <span>noticias</span></h2>
+  <p class="sub">Se actualizan solas desde nuestro sitio web.</p>
+  <div class="news" id="news"></div>
+ </div>
+</section>
+
+<section id="quienes">
+ <div class="wrap about">
+  <div>
+   <h2>Quiénes <span>somos</span></h2>
+   <p class="big" id="aboutBig"></p>
+   <p class="sub" id="aboutText" style="margin-top:18px"></p>
+  </div>
+  <div class="vals" id="vals"></div>
+ </div>
+</section>
+
+<section id="programacion">
+ <div class="wrap">
+  <h2>Nuestra <span>programación</span></h2>
+  <p class="sub">Mira qué suena ahora y qué viene después.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="prog" id="prog"></div>
+ </div>
+</section>
+
+<section id="pedidos">
+ <div class="wrap">
+  <div class="req">
+   <div>
+    <h2>Pide tu <span style="color:#fff">canción</span></h2>
+    <p class="hint">Escribe tu pedido y se enviará directo a nuestro WhatsApp. Si podemos, lo ponemos al aire con tu saludo.</p>
+   </div>
+   <form id="reqForm">
+    <input id="rName" placeholder="Tu nombre" required>
+    <input id="rSong" placeholder="Canción" required>
+    <input id="rArtist" placeholder="Artista">
+    <textarea id="rMsg" rows="3" placeholder="Saludo o dedicatoria (opcional)"></textarea>
+    <button class="btn" type="submit">Enviar pedido por WhatsApp</button>
+    <p class="hint" id="reqNote" style="font-size:.9rem" aria-live="polite"></p>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span data-bind="nombre"></span> · Todos los derechos reservados · <span id="yr"></span></div></footer>
+
+<div class="player" id="bar">
+ <div class="wrap">
+  <button id="play" aria-label="Reproducir">▶</button>
+  <div class="meta"><strong data-bind="nombre"></strong><span id="status">Cargando…</span></div>
+  <div class="eq"><i></i><i></i><i></i><i></i></div>
+  <input id="vol" type="range" min="0" max="1" step=".05" value=".8" aria-label="Volumen">
+ </div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+/* Toda la configuración está en config.json (no hace falta editar este archivo) */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+fetch('config.json?v='+Date.now())
+  .then(r=>{if(!r.ok)throw 0;return r.json()})
+  .then(init)
+  .catch(()=>{$('#status').textContent='No se pudo leer config.json: súbelo en la misma carpeta que radio.html';$('#news').innerHTML='<p class="sub">No se encontró config.json. Súbelo a la misma carpeta que radio.html (no funciona abriendo el archivo con doble clic).</p>';});
+
+function init(C){
+  window.CFG=C;
+  document.querySelectorAll('[data-bind=nombre]').forEach(e=>e.textContent=C.nombre);
+  document.title=C.nombre+' · En vivo';
+  $('#slogan').textContent=C.slogan||'';
+  $('#aboutBig').textContent=C.quienes_somos.frase;
+  $('#aboutText').textContent=C.quienes_somos.texto;
+  $('#vals').innerHTML=(C.quienes_somos.valores||[]).map(v=>`<div><strong>${esc(v.titulo)}</strong><span>${esc(v.texto)}</span></div>`).join('');
+  $('#yr').textContent=new Date().getFullYear();
+  document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>$('nav').classList.remove('open')));
+
+  /* Reproductor Zeno */
+  const audio=$('#audio'),play=$('#play');
+  audio.src=C.stream;audio.volume=.8;
+  $('#status').textContent='Toca play para escuchar en vivo';
+  play.onclick=()=>{
+    if(audio.paused){audio.load();audio.play().catch(()=>$('#status').textContent='No se pudo conectar. Revisa la URL del stream.')}
+    else audio.pause();
+  };
+  audio.onplaying=()=>{play.textContent='❚❚';$('#bar').classList.add('playing');$('#status').textContent='● En vivo ahora'};
+  audio.onpause=()=>{play.textContent='▶';$('#bar').classList.remove('playing');$('#status').textContent='En pausa'};
+  audio.onwaiting=()=>$('#status').textContent='Conectando…';
+  audio.onerror=()=>$('#status').textContent='Error de conexión con el stream';
+  $('#vol').oninput=e=>audio.volume=e.target.value;
+
+  /* Slider */
+  (function(){
+    const box=$('#slider'),dots=box.querySelector('.dots');let i=0,t;
+    const els=C.slider.map((s,n)=>{
+      const d=document.createElement('div');d.className='slide';
+      d.style.backgroundImage=s.imagen?`url("${s.imagen}")`:`linear-gradient(${120+n*40}deg,#b3000c,#1a0003 70%)`;
+      d.innerHTML=`<div><h3>${esc(s.titulo)}</h3><p>${esc(s.texto)}</p></div>`;
+      box.insertBefore(d,box.querySelector('.prev'));
+      const b=document.createElement('button');b.setAttribute('aria-label','Ir a diapositiva '+(n+1));b.onclick=()=>go(n,1);dots.appendChild(b);
+      return d;
+    });
+    function go(n,manual){i=(n+els.length)%els.length;els.forEach((e,k)=>e.classList.toggle('on',k===i));[...dots.children].forEach((e,k)=>e.classList.toggle('on',k===i));if(manual){clearInterval(t);t=setInterval(()=>go(i+1),5500)}}
+    box.querySelector('.prev').onclick=()=>go(i-1,1);
+    box.querySelector('.next').onclick=()=>go(i+1,1);
+    go(0);t=setInterval(()=>go(i+1),5500);
+  })();
+
+  /* Noticias desde RSS: prueba varias rutas hasta que una funcione */
+  async function loadNews(){
+    const url=C.feed_noticias,list=$('#news'),max=C.max_noticias||6,enc=encodeURIComponent(url);
+    const dec=h=>{const t=document.createElement('textarea');t.innerHTML=h||'';return t.value};
+    const strip=h=>dec(String(h||'').replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
+    const getImg=h=>((h||'').match(/<img[^>]+src=["']([^"']+)/)||[])[1]||'';
+    const fromXml=txt=>{
+      const x=new DOMParser().parseFromString(txt.trim(),'text/xml');
+      if(x.querySelector('parsererror'))throw 0;
+      const r=[...x.querySelectorAll('item')].map(it=>{
+        const g=n=>(it.querySelector(n)||{}).textContent||'',m=it.querySelector('enclosure'),d=g('description');
+        return{t:dec(g('title')),l:g('link'),d:g('pubDate'),s:strip(d),img:(m&&m.getAttribute('url'))||getImg(d)}});
+      if(!r.length)throw 0;return r;
+    };
+    const get=(u,sig,json)=>fetch(u,{signal:sig}).then(r=>{if(!r.ok)throw 0;return json?r.json():r.text()});
+    let origin='';try{origin=new URL(url).origin}catch(e){}
+    const sources=[
+      s=>get(url,s).then(fromXml),
+      s=>get(origin+'/wp-json/wp/v2/posts?_embed=wp:featuredmedia&per_page='+max,s,1).then(a=>{if(!a.length)throw 0;return a.map(p=>({t:strip(p.title.rendered),l:p.link,d:p.date,s:strip(p.excerpt.rendered),img:(((p._embedded||{})['wp:featuredmedia']||[])[0]||{}).source_url||''}))}),
+      s=>get('https://api.rss2json.com/v1/api.json?rss_url='+enc,s,1).then(j=>{if(j.status!=='ok'||!j.items.length)throw 0;return j.items.map(x=>({t:dec(x.title),l:x.link,d:x.pubDate,s:strip(x.description),img:x.thumbnail||(x.enclosure&&x.enclosure.link)||getImg(x.description)||getImg(x.content)}))}),
+      s=>get('https://corsproxy.io/?url='+enc,s).then(fromXml),
+      s=>get('https://api.allorigins.win/raw?url='+enc,s).then(fromXml),
+      s=>get('https://api.codetabs.com/v1/proxy?quest='+enc,s).then(fromXml)
+    ];
+    const render=items=>{list.innerHTML=items.slice(0,max).map(n=>{
+      const d=n.d?new Date(String(n.d).replace(' ','T')):null,dt=d&&!isNaN(d)?d.toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'}):'';
+      return `<a class="card" href="${esc(n.l)}" target="_blank" rel="noopener"><div class="img" ${n.img?`style="background-image:url('${esc(n.img)}')"`:''}></div><div class="body"><small>${dt}</small><h3>${esc(n.t)}</h3><p>${esc(n.s.slice(0,120))}…</p><span class="more">Leer nota</span></div></a>`}).join('')};
+    for(const f of sources){
+      const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
+      try{const items=await f(c.signal);clearTimeout(t);render(items);try{localStorage.setItem('news_cache',JSON.stringify(items))}catch(e){}return}
+      catch(e){clearTimeout(t)}
+    }
+    try{const c=JSON.parse(localStorage.getItem('news_cache')||'[]');if(c.length){render(c);return}}catch(e){}
+    list.innerHTML='<p class="sub">No pudimos cargar las noticias ahora. Revisa que "feed_noticias" en config.json sea la URL completa del feed (https://...) e inténtalo de nuevo.</p>';
+  }
+  $('#news').innerHTML='<p class="sub">Cargando noticias…</p>';
+  loadNews();setInterval(loadNews,10*60*1000);
+
+  /* Programación */
+  (function(){
+    const days=C.programacion,tabs=$('#tabs'),prog=$('#prog');
+    const wd=new Date().getDay(),today=wd===0?'Domingo':wd===6?'Sábado':'Lunes a viernes';
+    const mins=h=>{const[a,b]=h.split(':');return +a*60+ +b};
+    function show(d){
+      [...tabs.children].forEach(b=>b.classList.toggle('on',b.textContent===d.dia));
+      const n=new Date(),cur=n.getHours()*60+n.getMinutes();
+      prog.innerHTML=d.programas.map(p=>{
+        const a=mins(p.inicio),b=mins(p.fin),on=d.dia===today&&(a<b?cur>=a&&cur<b:cur>=a||cur<b);
+        return `<div class="row${on?' now':''}"><div class="t">${esc(p.inicio)} – ${esc(p.fin)}</div><div><strong>${esc(p.nombre)}</strong><span>${esc(p.descripcion)}</span></div>${on?'<span class="tag">AL AIRE</span>':''}</div>`}).join('');
+    }
+    days.forEach(d=>{const b=document.createElement('button');b.textContent=d.dia;b.onclick=()=>show(d);tabs.appendChild(b)});
+    show(days.find(d=>d.dia===today)||days[0]);
+  })();
+}
+
+/* Pedidos por WhatsApp (funciona aunque config.json tarde en cargar) */
+$('#reqForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const C=window.CFG||{},num=String(C.whatsapp||'').replace(/\D/g,''),note=$('#reqNote');
+  if(!num||/9{8}/.test(num)){note.textContent='Falta configurar el número de WhatsApp de la radio en config.json (campo "whatsapp", con código de país y solo números).';return}
+  const msg=`🎵 *Pedido de canción* – ${C.nombre||''}\n\n*Nombre:* ${$('#rName').value}\n*Canción:* ${$('#rSong').value}\n*Artista:* ${$('#rArtist').value||'-'}\n*Saludo:* ${$('#rMsg').value||'-'}`;
+  const link='https://wa.me/'+num+'?text='+encodeURIComponent(msg);
+  note.innerHTML='Abriendo WhatsApp… Si no se abre, <a href="'+link+'" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:800">toca aquí para enviarlo</a>.';
+  const w=window.open(link,'_blank');
+  if(!w)location.href=link;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{
+  "nombre": "MARGARITA DIGITAL RADIO",
+  "stream": "https://stream.zeno.fm/rg6md7xz77zuv",
+  "feed_noticias": "https://www.liderendeportes.com/feed/",
+  "max_noticias": 6,
+  "whatsapp": "584123507640",
+  "slogan": "La música que prende tu día. Escúchanos desde cualquier lugar, las 24 horas.",
+  "quienes_somos": {
+    "frase": "Una radio hecha con ritmo, cercana a tu gente.",
+    "texto": "Somos una emisora que une música, información y compañía. Nacimos para estar donde estés: en el trabajo, en el auto o en casa. Edita este texto con la historia de tu radio.",
+    "valores": [
+      {
+        "titulo": "Música sin pausa",
+        "texto": "Los éxitos de hoy y los clásicos que no pasan de moda."
+      },
+      {
+        "titulo": "Información local",
+        "texto": "Noticias y servicios de tu comunidad, al momento."
+      },
+      {
+        "titulo": "Tú decides",
+        "texto": "Pide tu canción por WhatsApp y suena en el aire."
+      }
+    ]
+  },
+  "slider": [
+    {
+      "imagen": "https://i.imgur.com/2rKsMBD.jpeg",
+      "titulo": "Escucha Despetar en el llano",
+      "texto": "La musica venezolana en un soolo lugar todas las mañana."
+    },
+    {
+      "imagen": "",
+      "titulo": "Pide tu canción",
+      "texto": "Envíanos tu pedido por WhatsApp."
+    },
+    {
+      "imagen": "",
+      "titulo": "Mañanas con energía",
+      "texto": "De lunes a viernes, desde las 6:00."
+    }
+  ],
+  "programacion": [
+    {
+      "dia": "Lunes a viernes",
+      "programas": [
+        {
+          "inicio": "05:00",
+          "fin": "07:00",
+          "nombre": "Despierta en el llano",
+          "descripcion": "La mejor musica Venezolana."
+        },
+        {
+          "inicio": "07:00",
+          "fin": "12:00",
+          "nombre": "Hits del Dia",
+          "descripcion": "Los más pedidos de la semana."
+        },
+        {
+          "inicio": "14:00",
+          "fin": "18:00",
+          "nombre": "Tarde Caliente",
+          "descripcion": "Pop, reguetón y tendencias."
+        },
+        {
+          "inicio": "18:00",
+          "fin": "22:00",
+          "nombre": "Noche de Gaitas",
+          "descripcion": "Los éxitos que marcaron época."
+        },
+        {
+          "inicio": "22:00",
+          "fin": "05:00",
+          "nombre": "Fuego Non Stop",
+          "descripcion": "Música continua toda la noche."
+        }
+      ]
+    },
+    {
+      "dia": "Sábado",
+      "programas": [
+        {
+          "inicio": "05:00",
+          "fin": "14:00",
+          "nombre": "Sábado de Musica",
+          "descripcion": "Saludos y música con la gente."
+        },
+        {
+          "inicio": "14:00",
+          "fin": "20:00",
+          "nombre": "Fiesta en Cabina",
+          "descripcion": "Mezclas y baile."
+        },
+        {
+          "inicio": "20:00",
+          "fin": "08:00",
+          "nombre": "MDR no stop",
+          "descripcion": "Música continua."
+        }
+      ]
+    },
+    {
+      "dia": "Domingo",
+      "programas": [
+        {
+          "inicio": "05:00",
+          "fin": "12:00",
+          "nombre": "Domingo en Familia",
+          "descripcion": "La Mejor musica venezolana."
+        },
+        {
+          "inicio": "12:00",
+          "fin": "18:00",
+          "nombre": "Top 20 de la Semana",
+          "descripcion": "Los 20 temas más sonados."
+        },
+        {
+          "inicio": "18:00",
+          "fin": "08:00",
+          "nombre": "Fuego Non Stop",
+          "descripcion": "Música continua."
+        }
+      ]
+    }
+  ]
+}

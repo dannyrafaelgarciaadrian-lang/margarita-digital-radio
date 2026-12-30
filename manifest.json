@@ -3,7 +3,7 @@
   "name": "Radio en vivo",
   "short_name": "Radio",
   "lang": "es",
-  "start_url": "/index.html",
+  "start_url": "https://margaritadigitalradio.vercel.app/",
   "scope": "./",
   "display": "standalone",
   "background_color": "#000000",
